@@ -7,7 +7,19 @@ import quiz from "@/assets/project-quiz.jpg";
 
 type Category = "All" | "Web" | "Game" | "IT";
 
-const projects = [
+type Project = {
+  title: string;
+  category: Category;
+  image: string;
+  description: string;
+  tech: string[];
+  challenges: string;
+  impact: string;
+  github: string;
+  demo?: string;
+};
+
+const projects: Project[] = [
   {
     title: "Enterprise Point of Sale & Inventory System",
     category: "Web" as Category,
@@ -20,7 +32,6 @@ const projects = [
     impact:
       "Cut manual stock reconciliation time and delivered real-time visibility of sales and inventory.",
     github: "https://github.com/",
-    demo: "#",
   },
   {
     title: "Real-Time Chat Application",
@@ -34,7 +45,7 @@ const projects = [
     impact:
       "Deployed to a cloud environment with continuous availability, delivering a responsive real-time messaging experience accessible from any browser.",
     github: "https://github.com/",
-    demo: "#",
+    demo: "https://real-time-chatapp-twpj.onrender.com/Login.html",
   },
   {
     title: "AI Career Advisory Chatbot",
@@ -48,7 +59,6 @@ const projects = [
     impact:
       "Delivered a secure, well-documented AI career advisory chatbot with an optimised conversational interface and robust API security practices.",
     github: "https://github.com/",
-    demo: "#",
   },
   {
     title: "Sage Intacct User Access and Configuration Support",
@@ -62,7 +72,6 @@ const projects = [
     impact:
       "Reinforced data governance and account administration practices across the platform, ensuring users had appropriate, secure access to financial systems.",
     github: "https://github.com/",
-    demo: "#",
   },
   {
     title: "Intern Task Management System",
@@ -76,7 +85,19 @@ const projects = [
     impact:
       "Organised delivery in a private GitHub repository using a develop branch, feature branches and a pull request review workflow.",
     github: "https://github.com/",
-    demo: "#",
+  },
+  {
+    title: "IP Online Chatbot Voiceflow",
+    category: "Web",
+    image: pos,
+    description:
+      "Conversational chatbot for Billetterie Software's IP Online platform, continued from an earlier build using its handover documentation to understand the existing design.",
+    tech: ["Voiceflow", "IP Online", "Conversational Design"],
+    challenges:
+      "Built and refined conversation flows in Voiceflow's visual, low-code designer, testing conversation paths and adjusting the flows during development.",
+    impact:
+      "Supported ongoing chatbot development through iterative conversation-flow testing and refinements.",
+    github: "https://github.com/",
   },
   {
     title: "Real-Deal Soccer Quiz",
@@ -90,7 +111,6 @@ const projects = [
     impact:
       "Demonstrated low-level engineering skills and applied design patterns in a real interactive product.",
     github: "https://github.com/",
-    demo: "#",
   },
 ];
 
@@ -199,12 +219,16 @@ export function Projects() {
                   >
                     <Github className="size-3.5" /> Code
                   </a>
-                  <a
-                    href={p.demo}
-                    className="inline-flex items-center gap-1.5 text-sm px-3 py-1.5 rounded-md bg-brand/10 border border-brand/20 text-brand hover:bg-brand/20 transition-colors"
-                  >
-                    <ExternalLink className="size-3.5" /> Live Demo
-                  </a>
+                  {p.demo && (
+                    <a
+                      href={p.demo}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 text-sm px-3 py-1.5 rounded-md bg-brand/10 border border-brand/20 text-brand hover:bg-brand/20 transition-colors"
+                    >
+                      <ExternalLink className="size-3.5" /> Live Demo
+                    </a>
+                  )}
                 </div>
               </div>
             </motion.article>
